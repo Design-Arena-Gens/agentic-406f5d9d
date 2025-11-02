@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --background: #02010a;
+  --foreground: #f8faff;
+  --muted: #9aa0c1;
+  --muted-dark: #5f6487;
+  --surface: rgba(19, 15, 37, 0.7);
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #6c47ff;
+  --accent-secondary: #1bffe4;
+  --accent-tertiary: #ff8afc;
+  --gradient-start: #3819a3;
+  --gradient-end: #11112b;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 12px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --radius-lg: var(--radius-lg);
+  --radius-md: var(--radius-md);
+  --radius-sm: var(--radius-sm);
+  --spacing-container: clamp(1.5rem, 6vw, 6rem);
+  --text-gradient: linear-gradient(
+    120deg,
+    #fefefe 8%,
+    var(--accent-secondary) 46%,
+    var(--accent) 85%
+  );
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% -10%, #1f1147 0%, #050217 50%, #010007 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    backdrop-filter: blur(22px) saturate(130%);
+    box-shadow:
+      0 18px 42px rgba(8, 3, 20, 0.45),
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.03);
+  }
+
+  .button-primary {
+    --tw-gr: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    background: var(--tw-gr);
+    border-radius: 9999px;
+    color: #050314;
+    font-weight: 600;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 220ms
+        ease;
+    box-shadow:
+      0 18px 34px rgba(108, 71, 255, 0.35),
+      0 10px 20px rgba(27, 255, 228, 0.25);
+  }
+
+  .button-primary:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow:
+      0 22px 44px rgba(108, 71, 255, 0.45),
+      0 18px 28px rgba(27, 255, 228, 0.35);
+  }
+
+  .button-ghost {
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
+    color: var(--color-foreground);
+    background: color-mix(in srgb, rgba(255, 255, 255, 0.04) 30%, transparent);
+    transition: border-color 180ms ease, background 180ms ease, transform 220ms
+        ease;
+  }
+
+  .button-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+    background: color-mix(in srgb, rgba(255, 255, 255, 0.08) 45%, transparent);
+  }
+
+  .heading-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .heading-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .heading-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+}
